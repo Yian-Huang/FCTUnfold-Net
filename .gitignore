@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.DS_Store
+outputs/
+data/
+*.pth
+*.pth.tmp
+!weights/*.pth
+*.log
