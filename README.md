@@ -113,34 +113,6 @@ Checkpoints and logs are written to `outputs/<run_name>/`:
 
 Use `--resume <checkpoint>` to continue training.
 
-### Model options
-
-Model hyperparameters are passed with `--model-args` using `key=value;...` syntax:
-
-```bash
-python train.py --dataset nudt --data-root data/NUDT-MIRSDT \
-  --model-args "stages=5;refine_width=16"
-```
-
-The reported configuration is the default: `stages=5`, `refine_width=16`, five unfoldings (`tt1`, `tt12`, `tt123`, `tr13`, `tr23`).
-
-The switches used by the paper's ablations are:
-
-| Component | Option |
-|---|---|
-| TMO removed | `--model-args "bg_mode=unfold_only"` |
-| FCLF removed (TT/TR branches absent) | `--model-args "bg_mode=mean_only"` |
-| TT-only / TR-only views | `--model-args "unfoldings=tt1|tt12|tt123"` or `--model-args "unfoldings=tr13|tr23"` |
-| STO removed | `--model-args "use_sto=false"` |
-| Background context removed | `--model-args "background_context=false"` |
-| NEM removed | `--model-args "noise_mode=none"` |
-| Target refinement removed | `--model-args "refine_width=0"` |
-| Target-only detection head | `--model-args "head_input=t"` |
-| Plain reconstruction | `--model-args "feedback_mode=plain"` |
-| Reconstruction without previous D | `--model-args "feedback_input=recon"` |
-
-When changing `--model-args`, add `--tag <name>` to keep run directories distinct.
-
 ## Repository structure
 
 ```text
